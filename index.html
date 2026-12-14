@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập Công nghệ lớp 5 — Cuối học kì I</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#e0f2fe,#fef9c3);color:#1e293b;font-size:18px;line-height:1.55}
+header{background:linear-gradient(90deg,#0284c7,#16a34a);color:#fff;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(24px,5vw,38px)}header p{margin:6px 0 0}
+main{max-width:920px;margin:0 auto;padding:16px 14px 110px}
+.card{background:#fff;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+h2{color:#0369a1;margin:4px 0 8px;font-size:24px}.q{font-weight:700;margin:0 0 12px}
+label.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid #e2e8f0;border-radius:12px;padding:11px 13px;margin:8px 0;cursor:pointer;background:#f8fafc}
+label.opt:hover{border-color:#38bdf8}input[type=radio]{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
+.correct{border-color:#16a34a!important;background:#dcfce7!important}.wrong{border-color:#dc2626!important;background:#fee2e2!important}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #e2e8f0;padding:10px;vertical-align:top}th{background:#f0f9ff}
+select{font:inherit;padding:9px;border:2px solid #cbd5e1;border-radius:10px;max-width:100%;background:#fff}
+select.correct{border-color:#16a34a;background:#dcfce7}select.wrong{border-color:#dc2626;background:#fee2e2}
+.frame{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.frame span{background:#fef3c7;border:2px dashed #f59e0b;border-radius:999px;padding:4px 14px;font-weight:700}
+.passage select{margin:2px 3px;font-weight:700}
+textarea{width:100%;min-height:110px;font:inherit;padding:12px;border:2px solid #cbd5e1;border-radius:12px}
+.sample{display:none;background:#f0fdf4;border:2px solid #86efac;border-radius:12px;padding:12px;margin-top:10px}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:13px 24px;cursor:pointer;background:#0284c7;color:#fff}
+button.secondary{background:#e2e8f0;color:#1e293b}.fb{font-weight:700;margin-top:10px;display:none}.fb.ok{color:#15803d}.fb.bad{color:#b91c1c}
+#bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:2px solid #e2e8f0;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5}
+#progress{font-weight:800}#result{font-size:22px;font-weight:900;color:#0369a1}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px}.info input{font:inherit;padding:11px;border:2px solid #cbd5e1;border-radius:12px;width:100%}
+table.doctable{border:1.5px solid #111;background:#fff}
+table.doctable td,table.doctable th{border:1.5px solid #111;padding:9px 11px}
+table.doctable th{text-align:center;font-weight:800}
+.tfcell{width:78px;text-align:center;font-size:28px;font-weight:900;cursor:pointer;background:#fff;color:#0284c7;user-select:none}
+.tfcell:hover{background:#f0f9ff}.tfcell.marked{background:#e0f2fe}
+.matchwrap{position:relative;margin-top:10px}.matchwrap table{position:relative;z-index:1}
+.mitem{cursor:pointer;background:#fff;vertical-align:middle}.mitem.mid{cursor:default;background:#fff}
+.mitem:hover{background:#f0f9ff}.mitem.sel{background:#e0f2fe;box-shadow:inset 0 0 0 3px #0284c7}
+.mitem.paired{background:#f0fdf4}
+svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+@media(max-width:640px){.matchgrid{gap:12px 40px}.mitem{font-size:15px;padding:9px}table.doctable{border:1.5px solid #111;background:#fff}
+table.doctable td,table.doctable th{border:1.5px solid #111;padding:9px 11px}
+table.doctable th{text-align:center;font-weight:800}
+.tfcell{width:58px}}
+@media(max-width:640px){.info{grid-template-columns:1fr}body{font-size:17px}td,th{padding:8px}}
+</style></head><body>
+<header><h1>Ôn tập Công nghệ lớp 5</h1><p>Cuối học kì I · Năm học 2026–2027 · Giữ nguyên các dạng câu hỏi trong đề cương</p></header>
+<main>
+<div class="card"><div class="info">
+<label><b>Họ và tên</b><input id="name" placeholder="Ví dụ: Nguyễn Văn An"></label>
+<label><b>Lớp</b><input id="cls" placeholder="Ví dụ: 5/1"></label></div>
+<p>Em làm lần lượt: <b>trắc nghiệm A/B/C/D</b> (câu 1–15), <b>Đúng/Sai</b> (câu 16–17), <b>nối cột</b> (câu 18–19), <b>điền từ</b> (câu 20–23) và <b>tự luận</b> (câu 24–25). Phần chấm tự động có <b>47 ý</b>, mỗi ý đúng được 1 điểm.</p></div>
+<div id="app"></div>
+<div class="card"><h2>Phần tự luận</h2><p>Em gõ câu trả lời vào ô dưới mỗi câu. Khi bấm <b>“Nộp bài — chấm điểm”</b>, đáp án mẫu sẽ hiện ra để em đọc và tự đối chiếu với bài của mình.</p>
+<p class="q">Câu 24. Em hãy kể tên 4 sáng chế đã được học và cho biết mỗi sáng chế đó giúp ích gì cho con người.</p>
+<textarea placeholder="Em gõ câu trả lời của mình vào ô này..."></textarea>
+<div class="sample"><b>Đáp án mẫu:</b><ul><li>Điện thoại: giúp con người liên lạc với nhau từ xa.</li><li>Động cơ hơi nước: làm chạy máy móc, tàu hoả, tàu thuỷ.</li><li>Bóng đèn sợi đốt: chiếu sáng, sinh hoạt buổi tối thuận tiện.</li><li>Ô tô: giúp đi lại, chở hàng nhanh hơn.</li></ul></div>
+<p class="q" style="margin-top:22px">Câu 25. Em hãy kể 4 việc làm hằng ngày giúp em rèn luyện đức tính của một nhà sáng chế.</p>
+<textarea placeholder="Em gõ câu trả lời của mình vào ô này..."></textarea>
+<div class="sample"><b>Đáp án mẫu:</b><ul><li>Chăm đọc sách, tìm hiểu điều mới.</li><li>Quan sát, đặt câu hỏi khi thấy điều lạ.</li><li>Kiên trì làm lại khi chưa thành công.</li><li>Tự làm đồ dùng, đồ chơi sáng tạo; chăm chỉ học tập; không ngại khó.</li></ul></div>
+<p><i>Phần thực hành thiết kế đồng hồ đeo tay / điện thoại đồ chơi làm sản phẩm thật trên lớp nên không đưa vào bài ôn tập này.</i></p></div>
+</main>
+<div id="bar"><span id="progress">Đã làm 0/47 ý</span><button onclick="grade()">Nộp bài — chấm điểm</button><button class="secondary" onclick="location.reload()">Làm lại</button><span id="result"></span></div>
+<script>
+const DATA={"mcq": [["Xe máy, ô tô là những sản phẩm công nghệ đáp ứng nhu cầu nào của con người?", ["Nhu cầu đi lại", "Nhu cầu ngủ nghỉ", "Nhu cầu học bơi", "Nhu cầu ăn uống"], 0], ["Nồi cơm điện là sản phẩm công nghệ đáp ứng nhu cầu nào trong gia đình?", ["Nhu cầu liên lạc", "Nhu cầu giải trí", "Nhu cầu đi lại", "Nhu cầu ăn uống"], 3], ["Ti vi, loa nghe nhạc là những sản phẩm công nghệ đáp ứng nhu cầu nào?", ["Nhu cầu ăn uống", "Nhu cầu đi lại", "Nhu cầu ở", "Nhu cầu giải trí"], 3], ["Nhiều nhà máy xả khói bụi chưa qua xử lí ra ngoài không khí. Đây là mặt trái nào khi sử dụng công nghệ?", ["Giúp tăng năng suất lao động", "Gây ô nhiễm môi trường", "Làm cuộc sống tiện nghi hơn", "Đáp ứng nhu cầu giải trí"], 1], ["Bạn Long dùng máy tính để tra đáp án bài tập về nhà thay vì tự suy nghĩ. Đây là mặt trái nào khi sử dụng công nghệ?", ["Giúp tăng năng suất lao động", "Giúp cải thiện môi trường", "Lệ thuộc vào công nghệ, ngại tư duy", "Đáp ứng nhu cầu đi lại"], 2], ["Bạn Quân gửi mật khẩu tài khoản học tập vào nhóm chat của lớp và bị người khác vào đổi mật khẩu. Đây là mặt trái nào khi sử dụng công nghệ?", ["Mất an toàn thông tin", "Gây ô nhiễm không khí", "Giúp tăng năng suất lao động", "Đáp ứng nhu cầu đi lại"], 0], ["Nhà sáng chế Tô-mát Ê-đi-xơn là người nước nào?", ["Mỹ", "Đức", "Pháp", "Nhật Bản"], 0], ["Chiếc ô tô được cấp bằng sáng chế năm 1886 là của nhà sáng chế nào?", ["Các Ben", "Giêm Oát", "A-lếch-xan-đơ Gra-ham Beo", "Tô-mát Ê-đi-xơn"], 0], ["Năm 1876 gắn với việc cấp bằng sáng chế cho sản phẩm nào dưới đây?", ["Bóng đèn sợi đốt", "Động cơ hơi nước", "Ô tô", "Điện thoại"], 3], ["Khi cần báo cho công an về một vụ trộm, em gọi số điện thoại nào?", ["114", "113", "111", "115"], 1], ["Số điện thoại 111 là số của dịch vụ nào?", ["Gọi cấp cứu y tế", "Tổng đài điện thoại Quốc gia bảo vệ trẻ em", "Gọi cứu hoả", "Gọi công an"], 1], ["Bộ phận nào của điện thoại di động giúp em nghe thấy tiếng nói của người gọi?", ["Camera", "Cổng cắm nguồn", "Loa", "Micro"], 2], ["Ông của em đang ở nhà bỗng bị đau ngực, khó thở. Bố mẹ đi làm chưa về. Em nên làm gì?", ["Gọi 114 để báo cháy", "Nhắn tin hỏi bạn cùng lớp nên làm gì", "Chờ bố mẹ về rồi mới tính", "Gọi 115, nói rõ địa chỉ nhà và tình trạng của ông"], 3], ["Em thấy hai người lạ đang cạy khoá cửa nhà hàng xóm lúc nhà vắng người. Em nên làm gì?", ["Quay video rồi đăng lên mạng ngay", "Chạy đến giữ hai người đó lại", "Đến nơi an toàn, gọi 113 hoặc báo người lớn, nói rõ địa chỉ", "Gọi 115 để báo cấp cứu"], 2], ["Bạn của em muốn dùng điện thoại của bố em để đăng nhập trò chơi bằng tài khoản của bố. Em nên làm gì?", ["Cho bạn mượn lúc bố không biết", "Từ chối, không tự ý dùng tài khoản của bố", "Đăng nhập giúp bạn rồi tự xoá lịch sử", "Đưa luôn mật khẩu tài khoản của bố cho bạn"], 1]], "tf": [[16, "Bạn Hà nói về thiết kế. Em hãy chọn Đúng hoặc Sai cho mỗi ý:", [["Thiết kế giúp sản phẩm đẹp hơn, sử dụng thuận tiện hơn.", true], ["Có 4 công việc chính khi thiết kế một sản phẩm.", true], ["Đánh giá và hoàn thiện sản phẩm là công việc thứ hai của thiết kế.", false], ["Chỉ kĩ sư mới cần biết đến thiết kế.", false]]], [17, "Chọn Đúng hoặc Sai cho mỗi cách sử dụng điện thoại di động:", [["Để điện thoại cách xa mắt khi xem, cho mắt nghỉ sau một thời gian sử dụng.", true], ["Vừa sạc pin vừa ôm điện thoại chơi trò chơi trên giường.", false], ["Nhờ bố mẹ đặt mật khẩu và giữ bí mật mật khẩu đó.", true], ["Gửi ảnh, địa chỉ nhà cho bạn mới quen trên mạng.", false]]]], "match": [[18, "Bạn Nam thiết kế chiếc quạt giấy. Nối mỗi việc Nam làm ở cột A với công việc thiết kế phù hợp ở cột B.", ["Gấp thử chiếc quạt bằng giấy màu", "Nghĩ ra chiếc quạt giấy để quạt mát khi trời nóng", "Quạt thử, thấy nếp gấp chưa đều nên gấp lại", "Vẽ hình chiếc quạt, chọn giấy màu, que tre, hồ dán"], ["Hình thành ý tưởng về sản phẩm", "Vẽ phác thảo, lựa chọn vật liệu, dụng cụ", "Làm sản phẩm mẫu", "Đánh giá và hoàn thiện sản phẩm"], [2, 0, 3, 1]], [19, "Nối mỗi lỗi khi thiết kế sản phẩm ở cột A với hậu quả có thể xảy ra ở cột B.", ["Không hình thành ý tưởng rõ ràng", "Chọn vật liệu không phù hợp", "Không vẽ phác thảo", "Không đánh giá sản phẩm mẫu"], ["Sản phẩm dễ hỏng, không chắc chắn", "Không phát hiện được lỗi để sửa", "Không biết sản phẩm làm ra để làm gì", "Làm sai hình dạng, kích thước các bộ phận"], [2, 0, 3, 1]]], "fill": [[20, "đồng hồ đeo tay đồ chơi", ["chắc chắn", "hồ dán", "màu vẽ", "thẩm mĩ"], "Khi kiểm tra đồng hồ đeo tay đồ chơi bằng giấy bìa, An thấy quai đeo dễ bị bung và mặt số chưa được tô màu. Như vậy, sản phẩm của An chưa đạt tiêu chí (1) {0} ở phần quai đeo và tiêu chí (2) {1} ở phần mặt số. Để hoàn thiện sản phẩm, An cần dùng (3) {2} gắn lại quai đeo cho kĩ và dùng (4) {3} để trang trí thêm cho mặt số.", ["chắc chắn", "thẩm mĩ", "hồ dán", "màu vẽ"]], [21, "chong chóng", ["chắc chắn", "hồ dán", "màu vẽ", "thẩm mĩ"], "Khi kiểm tra chiếc chong chóng tự làm bằng giấy, Nam thấy các cánh chong chóng dễ bị bung ra và màu sắc trông còn đơn điệu. Như vậy, sản phẩm của Nam chưa đạt tiêu chí (1) {0} ở phần ghép cánh và tiêu chí (2) {1} ở hình thức bên ngoài. Để hoàn thiện sản phẩm, Nam cần dùng (3) {2} gắn lại các cánh cho kĩ và dùng (4) {3} trang trí thêm cho chong chóng.", ["chắc chắn", "thẩm mĩ", "hồ dán", "màu vẽ"]], [22, "lọ hoa", ["buộc lại", "chắc chắn", "dây lụa", "thẩm mĩ"], "Khi kiểm tra chiếc lọ hoa tự làm bằng que gỗ và dây lụa, Hoa thấy các que gỗ dễ bị xô lệch và phần thân lọ trông còn đơn điệu. Như vậy, sản phẩm của Hoa chưa đạt tiêu chí (1) {0} ở phần ghép thân lọ và tiêu chí (2) {1} ở hình thức bên ngoài. Để hoàn thiện sản phẩm, Hoa cần (3) {2} các que gỗ cho kĩ và dùng (4) {3} trang trí thêm cho lọ hoa.", ["chắc chắn", "thẩm mĩ", "buộc lại", "dây lụa"]], [23, "hộp bút", ["chắc chắn", "khâu lại", "thẩm mĩ", "trang trí"], "Khi kiểm tra chiếc hộp bút tự làm bằng vải, Lan thấy đường may ở đáy hộp dễ bị tuột và mặt ngoài hộp chưa có hoạ tiết. Như vậy, sản phẩm của Lan chưa đạt tiêu chí (1) {0} ở phần đáy hộp và tiêu chí (2) {1} ở hình thức bên ngoài. Để hoàn thiện sản phẩm, Lan cần (3) {2} phần đáy hộp cho kĩ và (4) {3} thêm hoạ tiết lên mặt ngoài.", ["chắc chắn", "thẩm mĩ", "khâu lại", "trang trí"]]]};const app=document.getElementById('app');const L=['A','B','C','D'];
+function el(html){const d=document.createElement('div');d.innerHTML=html;return d.firstElementChild}
+function section(t){app.appendChild(el(`<div class="card"><h2>${t}</h2></div>`))}
+section('I. Trắc nghiệm nhiều lựa chọn (Câu 1–15)');
+DATA.mcq.forEach((item,i)=>{const c=el(`<div class="card"><p class="q">Câu ${i+1}. ${item[0]}</p></div>`);
+ item[1].forEach((o,j)=>c.appendChild(el(`<label class="opt"><input type="radio" name="mcq${i}" value="${j}"><span><b>${L[j]}.</b> ${o}</span></label>`)));
+ c.appendChild(el(`<div class="fb"></div>`));app.appendChild(c)});
+section('II. Đúng / Sai (Câu 16–17)');
+DATA.tf.forEach((item,i)=>{const c=el(`<div class="card"><p class="q">Câu ${item[0]}. ${item[1].replace('Chọn Đúng hoặc Sai','Đánh dấu X vào ô Đúng hoặc Sai')}</p><table class="doctable"><tr><th>Nhận định</th><th style="text-align:center">Đúng</th><th style="text-align:center">Sai</th></tr></table></div>`);
+ const tb=c.querySelector('table');
+ item[2].forEach((s,j)=>{const tr=tb.insertRow();tr.innerHTML=`<td>${'abcd'[j]}) ${s[0]}</td><td class="tfcell" data-tf="${i}_${j}" data-val="1" onclick="pickTF(this)"></td><td class="tfcell" data-tf="${i}_${j}" data-val="0" onclick="pickTF(this)"></td>`});
+ c.appendChild(el(`<div class="fb"></div>`));app.appendChild(c)});
+section('III. Nối cột (Câu 18–19)');
+const matchPairs=[{},{}];const matchSel=[null,null];
+DATA.match.forEach((item,i)=>{const c=el(`<div class="card"><p class="q">Câu ${item[0]}. ${item[1]}</p><p><i>Em bấm vào một ý ở cột A, rồi bấm vào ý phù hợp ở cột B để nối. Bấm lại vào ý đã nối nếu muốn nối lại.</i></p></div>`);
+ const wrap=el(`<div class="matchwrap" id="matchwrap${i}"><svg class="lines"></svg><table class="doctable"><colgroup><col style="width:42%"><col style="width:16%"><col style="width:42%"></colgroup><tr><th>Cột A</th><th></th><th>Cột B</th></tr></table></div>`);
+ const tb=wrap.querySelector('table');
+ for(let j=0;j<4;j++){const tr=tb.insertRow();tr.innerHTML=`<td class="mitem" data-side="L" data-idx="${j}" onclick="pickMatch(${i},'L',${j})">${j+1}. ${item[2][j]}</td><td class="mitem mid"></td><td class="mitem" data-side="R" data-idx="${j}" onclick="pickMatch(${i},'R',${j})">${'abcd'[j]}) ${item[3][j]}</td>`}
+ c.appendChild(wrap);c.appendChild(el(`<div class="fb"></div>`));app.appendChild(c)});
+function pickTF(cell){document.querySelectorAll(`.tfcell[data-tf="${cell.dataset.tf}"]`).forEach(x=>{x.textContent='';x.classList.remove('marked')});
+ cell.textContent='X';cell.classList.add('marked');document.dispatchEvent(new Event('change'))}
+function pickMatch(i,side,idx){const pairs=matchPairs[i];
+ if(side==='L'){if(pairs[idx]!==undefined)delete pairs[idx];matchSel[i]=idx}
+ else{if(matchSel[i]!==null){Object.keys(pairs).forEach(k=>{if(pairs[k]===idx)delete pairs[k]});pairs[matchSel[i]]=idx;matchSel[i]=null}
+  else{Object.keys(pairs).forEach(k=>{if(pairs[k]===idx)delete pairs[k]})}}
+ refreshMatch(i);document.dispatchEvent(new Event('change'))}
+function refreshMatch(i){const wrap=document.getElementById('matchwrap'+i);if(!wrap)return;const pairs=matchPairs[i];
+ wrap.querySelectorAll('.mitem').forEach(b=>{const idx=+b.dataset.idx;b.classList.remove('sel','paired','correct','wrong');
+  if(b.dataset.side==='L'){if(matchSel[i]===idx)b.classList.add('sel');if(pairs[idx]!==undefined)b.classList.add('paired')}
+  else if(Object.values(pairs).includes(idx))b.classList.add('paired')});
+ const svg=wrap.querySelector('svg');const wr=wrap.getBoundingClientRect();let lines='';
+ const colors=['#0284c7','#16a34a','#d97706','#9333ea'];
+ Object.entries(pairs).forEach(([l,r])=>{const lb=wrap.querySelector(`.mitem[data-side="L"][data-idx="${l}"]`);const rb=wrap.querySelector(`.mitem[data-side="R"][data-idx="${r}"]`);
+  const a=lb.getBoundingClientRect(),b=rb.getBoundingClientRect();
+  lines+=`<line x1="${a.right-wr.left}" y1="${a.top+a.height/2-wr.top}" x2="${b.left-wr.left}" y2="${b.top+b.height/2-wr.top}" stroke="${colors[l]}" stroke-width="3.5" stroke-linecap="round"/>`});
+ svg.setAttribute('viewBox',`0 0 ${wr.width} ${wr.height}`);svg.innerHTML=lines}
+window.addEventListener('resize',()=>{refreshMatch(0);refreshMatch(1)});
+section('IV. Điền từ thích hợp vào chỗ chấm (Câu 20–23)');
+DATA.fill.forEach((item,i)=>{const c=el(`<div class="card"><p class="q">Câu ${item[0]}. Chọn từ thích hợp trong khung điền vào chỗ chấm để hoàn thiện cách xử lí tình huống khi thiết kế ${item[1]}:</p><div class="frame">${item[2].map(w=>`<span>${w}</span>`).join('')}</div></div>`);
+ let p=item[3];item[4].forEach((ans,j)=>{const opts=item[2].map(w=>`<option value="${w}">${w}</option>`).join('');
+  p=p.replace('{'+j+'}',`<select id="fill${i}_${j}"><option value="">— chọn từ —</option>${opts}</select>`)});
+ c.appendChild(el(`<p class="passage">${p}</p>`));c.appendChild(el(`<div class="fb"></div>`));app.appendChild(c)});
+function answered(){let n=0;DATA.mcq.forEach((_,i)=>{if(document.querySelector(`input[name=mcq${i}]:checked`))n++});
+ DATA.tf.forEach((it,i)=>it[2].forEach((_,j)=>{if(document.querySelector(`.tfcell[data-tf="${i}_${j}"].marked`))n++}));
+ matchPairs.forEach(pairs=>{n+=Object.keys(pairs).length});
+ DATA.fill.forEach((it,i)=>it[4].forEach((_,j)=>{if(document.getElementById(`fill${i}_${j}`).value!=='')n++}));return n}
+document.addEventListener('change',()=>document.getElementById('progress').textContent=`Đã làm ${answered()}/47 ý`);
+function toggleSample(i){const s=document.querySelectorAll('.sample')[i];s.style.display=s.style.display==='block'?'none':'block'}
+function grade(){let score=0;const cards=[...document.querySelectorAll('#app .card')];let ci=0;
+ const fb=(card,ok,msg)=>{const f=card.querySelector('.fb');f.style.display='block';f.className='fb '+(ok?'ok':'bad');f.textContent=msg};
+ ci++; // section I
+ DATA.mcq.forEach((item,i)=>{const card=cards[ci++];const sel=document.querySelector(`input[name=mcq${i}]:checked`);
+  card.querySelectorAll('label.opt').forEach((lab,j)=>{lab.classList.remove('correct','wrong');if(j===item[2])lab.classList.add('correct');else if(sel&&+sel.value===j)lab.classList.add('wrong')});
+  const ok=sel&&+sel.value===item[2];if(ok)score++;fb(card,ok,ok?'Đúng rồi! +1 điểm':`Chưa đúng. Đáp án đúng là ${L[item[2]]}. ${item[1][item[2]]}`)});
+ ci++;
+ DATA.tf.forEach((item,i)=>{const card=cards[ci++];let okc=0;const rows=card.querySelectorAll('table tr');
+  item[2].forEach((s,j)=>{const sel=document.querySelector(`.tfcell[data-tf="${i}_${j}"].marked`);const ok=sel&&(sel.dataset.val==='1')===s[1];if(ok){score++;okc++}
+   rows[j+1].className=ok?'correct':'wrong'});
+  fb(card,okc===4,`Đúng ${okc}/4 ý. Đáp án: ${item[2].map((s,j)=>'abcd'[j]+') '+(s[1]?'Đúng':'Sai')).join(' · ')}`)});
+ ci++;
+ DATA.match.forEach((item,i)=>{const card=cards[ci++];let okc=0;const wrap=document.getElementById('matchwrap'+i);
+  item[2].forEach((a,j)=>{const ok=matchPairs[i][j]===item[4][j];if(ok){score++;okc++}
+   const lb=wrap.querySelector(`.mitem[data-side="L"][data-idx="${j}"]`);lb.classList.remove('paired','sel');lb.classList.add(ok?'correct':'wrong');
+   if(matchPairs[i][j]!==undefined){const rb=wrap.querySelector(`.mitem[data-side="R"][data-idx="${matchPairs[i][j]}"]`);rb.classList.remove('paired');rb.classList.add(ok?'correct':'wrong')}});
+  fb(card,okc===4,`Đúng ${okc}/4 cặp. Đáp án: ${item[4].map((a,j)=>(j+1)+'–'+'abcd'[a]).join(' · ')}`)});
+ ci++;
+ DATA.fill.forEach((item,i)=>{const card=cards[ci++];let okc=0;
+  item[4].forEach((ans,j)=>{const s=document.getElementById(`fill${i}_${j}`);const ok=s.value===ans;if(ok){score++;okc++}s.className=ok?'correct':'wrong'});
+  fb(card,okc===4,`Đúng ${okc}/4 chỗ chấm. Đáp án: ${item[4].map((a,j)=>'('+(j+1)+') '+a).join(' · ')}`)});
+ const name=document.getElementById('name').value.trim(),cls=document.getElementById('cls').value.trim();
+ document.getElementById('result').textContent=`${name?name+' ':''}${cls?'(Lớp '+cls+') ':''}— Điểm: ${score}/47`;
+ document.getElementById('progress').textContent=`Đã làm ${answered()}/47 ý`;
+ document.querySelectorAll('.sample').forEach(s=>s.style.display='block');document.querySelector('.sample').scrollIntoView({behavior:'smooth',block:'center'})}
+</script></body></html>
